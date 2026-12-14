@@ -1,0 +1,37 @@
+name: One-time Foundation A formatting
+on:
+  push:
+    branches:
+      - fix/foundation-a-ci-validation
+    paths:
+      - .github/workflows/format-foundation-once.yml
+permissions:
+  contents: write
+jobs:
+  format:
+    if: github.ref == 'refs/heads/fix/foundation-a-ci-validation'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --no-frozen-lockfile
+      - name: Format existing sources and documentation
+        run: pnpm exec prettier --write .
+      - name: Commit formatting only to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then
+            echo "No formatting changes"
+          else
+            git commit -m "style: format Foundation A code and docs"
+            git push origin HEAD:fix/foundation-a-ci-validation
+          fi
