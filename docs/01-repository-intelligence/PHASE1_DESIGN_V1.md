@@ -72,15 +72,15 @@ Malformed UTF-8, deeply nested syntax, huge files, path collision, TOCTOU symlin
 
 ## Foundation A tickets and dependencies
 
-| Ticket | Scope | Prerequisite | Definition of done |
-| --- | --- | --- | --- |
-| ZT-A01 | Workspace/strict TS/CI | none | pnpm build, lint, typecheck, test |
-| ZT-A02 | Shared schemas/types | A01 | Zod contracts versioned and tested |
-| ZT-A03 | Immutable snapshotter | A02 | canonical manifests, adversarial path tests |
-| ZT-A04 | Virtual compiler host/indexer | A03 | deterministic symbols/spans, escape tests |
-| ZT-A05 | Leads + CLI | A04 | stable machine-readable report |
-| ZT-A06 | Local artifacts/run manifests | A03 | hashes and replay metadata |
-| ZT-A07 | Security & integration fixtures | A05/A06 | end-to-end repeatability and deny tests |
+| Ticket | Scope                           | Prerequisite | Definition of done                          |
+| ------ | ------------------------------- | ------------ | ------------------------------------------- |
+| ZT-A01 | Workspace/strict TS/CI          | none         | pnpm build, lint, typecheck, test           |
+| ZT-A02 | Shared schemas/types            | A01          | Zod contracts versioned and tested          |
+| ZT-A03 | Immutable snapshotter           | A02          | canonical manifests, adversarial path tests |
+| ZT-A04 | Virtual compiler host/indexer   | A03          | deterministic symbols/spans, escape tests   |
+| ZT-A05 | Leads + CLI                     | A04          | stable machine-readable report              |
+| ZT-A06 | Local artifacts/run manifests   | A03          | hashes and replay metadata                  |
+| ZT-A07 | Security & integration fixtures | A05/A06      | end-to-end repeatability and deny tests     |
 
 **Codex kickoff for ZT-A01:** scaffold a strict, tested pnpm TypeScript workspace containing `apps/cli`, `packages/shared`, `packages/repository-intelligence`, `packages/policy`, and `packages/provenance`. Include ESM boundaries, lint, test, CI, and documented commands. Do not execute untrusted repository code or implement live network scanning. Submit a focused PR with passing test evidence.
 

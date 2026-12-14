@@ -23,7 +23,7 @@ Authorized input → code analysis / evidence → AI hypothesis
 
 A user selects an **approved local fixture** containing an access-control bug. ZeroTrace creates and executes an unauthorized-access test, proves data was exposed to the wrong user, records evidence, and produces a verifiable artifact. A fixed fixture must fail the exploit attempt and be classified correctly. Add at least two other cases rather than relying on one canned success.
 
-The first merged increment must be a **real executable vertical slice**, not a mock dashboard. This PR adds a zero-dependency proof harness with four *trusted, bundled* test scenarios to establish the oracle; it does **not** yet ingest arbitrary source code, invoke an LLM, or execute code from user repositories. Treat it as a test-engine baseline, not the claimed product.
+The first merged increment must be a **real executable vertical slice**, not a mock dashboard. This PR adds a zero-dependency proof harness with four _trusted, bundled_ test scenarios to establish the oracle; it does **not** yet ingest arbitrary source code, invoke an LLM, or execute code from user repositories. Treat it as a test-engine baseline, not the claimed product.
 
 ## Definition of done for the MVP
 
@@ -38,11 +38,11 @@ The first merged increment must be a **real executable vertical slice**, not a m
 
 ## Existing-product comparison (hypotheses; validate with current documentation before external claims)
 
-| Alternative | Established capability | What ZeroTrace must prove instead |
-| --- | --- | --- |
-| CodeRabbit | Code review and code-fix assistance | Independent runtime reproduction of claimed authorization failures |
-| Semgrep | Static detection with rules/data-flow capabilities | Grounded AI hypotheses beyond scanner patterns, confirmed by a security oracle |
-| Sentry / Seer | Runtime diagnosis and remediation assistance | On-demand authorized defect reproduction from a pinned source snapshot, not only an observed incident |
+| Alternative   | Established capability                             | What ZeroTrace must prove instead                                                                     |
+| ------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| CodeRabbit    | Code review and code-fix assistance                | Independent runtime reproduction of claimed authorization failures                                    |
+| Semgrep       | Static detection with rules/data-flow capabilities | Grounded AI hypotheses beyond scanner patterns, confirmed by a security oracle                        |
+| Sentry / Seer | Runtime diagnosis and remediation assistance       | On-demand authorized defect reproduction from a pinned source snapshot, not only an observed incident |
 
 These are **differentiation hypotheses, not claims that competitors cannot do these tasks**. Our comparative benchmark must test the precise workflow, not branding.
 
@@ -55,7 +55,7 @@ These are **differentiation hypotheses, not claims that competitors cannot do th
 5. **Phase 4 — Quality benchmarking:** Compare scanner only, LLM only, scanner+LLM and full loop under common adjudication; publish precision, recall, verification success, costs, failures.
 6. **Phase 5 — Controlled bounty research:** Only after independently audited isolation, validated authorization and manual disclosure approval.
 
-Phases retain original numbering; Foundation A is the early vertical slice. This product is an SWE *solution*, not a research-only deliverable.
+Phases retain original numbering; Foundation A is the early vertical slice. This product is an SWE _solution_, not a research-only deliverable.
 
 ## Honest demonstration sequence
 
