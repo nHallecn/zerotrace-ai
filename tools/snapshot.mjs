@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { lstat, mkdir, open, readFile, realpath, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { lstat, mkdir, open, readFile, realpath, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 const EXCLUDED = new Set(['.git', 'node_modules', 'dist', 'build', '.next', 'coverage', '.artifacts']);
 const SECRET_NAMES = new Set(['.env', '.env.local', '.env.production', 'id_rsa', 'id_ed25519']);
