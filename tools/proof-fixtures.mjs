@@ -1,7 +1,7 @@
 // Only bundled, trusted fixtures are executed in this first vertical slice.
 // All functions are deterministic and have no network, disk, or dynamic-code access.
 
-function vulnerableProfile({ actorId, profileId }) {
+function vulnerableProfile({ profileId }) {
   const profiles = { alice: { ownerId: 'alice', secret: 'alice-private' }, bob: { ownerId: 'bob', secret: 'bob-private' } };
   // Missing ownership check (controlled intentional defect).
   return profiles[profileId] ?? null;
