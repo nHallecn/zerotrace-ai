@@ -1,1 +1,3 @@
-export function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n
+export function greet(name: string): string {
+  return `Hello, ${name}`;
+}
