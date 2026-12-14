@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { snapshotLocalFixture, SnapshotError } from './snapshot.mjs';
+import { snapshotLocalFixture } from './snapshot.mjs';
 
 async function withFixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'zerotrace-snapshot-test-'));
