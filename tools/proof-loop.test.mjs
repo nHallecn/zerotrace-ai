@@ -14,7 +14,14 @@ test('trusted fixture security oracles distinguish vulnerable and fixed behavior
 });
 
 test('an invalid oracle remains inconclusive rather than verified', () => {
-  const report = runProofLoop([{ id: 'invalid', category: 'CWE-0', expectedViolation: true, run: () => ({ violated: 'yes' }) }]);
+  const report = runProofLoop([
+    {
+      id: 'invalid',
+      category: 'CWE-0',
+      expectedViolation: true,
+      run: () => ({ violated: 'yes' }),
+    },
+  ]);
   assert.equal(report.passed, false);
   assert.equal(report.cases[0].verdict, 'inconclusive');
 });

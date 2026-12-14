@@ -15,10 +15,10 @@ node tools/leads-cli.mjs .local-snapshots/manifests/<digest>.json .local-snapsho
 
 ## v1 deterministic rules
 
-- `ZT-JS-001`: direct `eval`/ `globalThis.eval` call; potential CWE-95 *requires review*.
-- `ZT-JS-002`: syntactic shell execution call `exec`, `execSync`, `cp.exec`, `cp.execSync`, `child_process.exec`, `child_process.execSync`; potential CWE-78 *requires review*.
+- `ZT-JS-001`: direct `eval`/ `globalThis.eval` call; potential CWE-95 _requires review_.
+- `ZT-JS-002`: syntactic shell execution call `exec`, `execSync`, `cp.exec`, `cp.execSync`, `child_process.exec`, `child_process.execSync`; potential CWE-78 _requires review_.
 
-These are *call-name heuristics*, not taint or variable-binding analysis. A harmless wrapper, local function with the same name or constant string can be flagged. Aliases may be missed. The report explicitly states that exploitability and runtime behavior were not checked.
+These are _call-name heuristics_, not taint or variable-binding analysis. A harmless wrapper, local function with the same name or constant string can be flagged. Aliases may be missed. The report explicitly states that exploitability and runtime behavior were not checked.
 
 ## Contract
 

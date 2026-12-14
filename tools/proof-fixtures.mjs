@@ -2,12 +2,18 @@
 // All functions are deterministic and have no network, disk, or dynamic-code access.
 
 function vulnerableProfile({ profileId }) {
-  const profiles = { alice: { ownerId: 'alice', secret: 'alice-private' }, bob: { ownerId: 'bob', secret: 'bob-private' } };
+  const profiles = {
+    alice: { ownerId: 'alice', secret: 'alice-private' },
+    bob: { ownerId: 'bob', secret: 'bob-private' },
+  };
   // Missing ownership check (controlled intentional defect).
   return profiles[profileId] ?? null;
 }
 function fixedProfile({ actorId, profileId }) {
-  const profiles = { alice: { ownerId: 'alice', secret: 'alice-private' }, bob: { ownerId: 'bob', secret: 'bob-private' } };
+  const profiles = {
+    alice: { ownerId: 'alice', secret: 'alice-private' },
+    bob: { ownerId: 'bob', secret: 'bob-private' },
+  };
   const profile = profiles[profileId] ?? null;
   return profile && profile.ownerId === actorId ? profile : null;
 }
@@ -43,7 +49,11 @@ export const trustedCases = Object.freeze([
     expectedViolation: true,
     run: () => {
       const result = vulnerableProfile({ actorId: 'alice', profileId: 'bob' });
-      return { observed: result?.secret ?? null, violated: result !== null, oracle: 'non-owner must not read profile' };
+      return {
+        observed: result?.secret ?? null,
+        violated: result !== null,
+        oracle: 'non-owner must not read profile',
+      };
     },
   },
   {
@@ -52,7 +62,11 @@ export const trustedCases = Object.freeze([
     expectedViolation: false,
     run: () => {
       const result = fixedProfile({ actorId: 'alice', profileId: 'bob' });
-      return { observed: result?.secret ?? null, violated: result !== null, oracle: 'non-owner must not read profile' };
+      return {
+        observed: result?.secret ?? null,
+        violated: result !== null,
+        oracle: 'non-owner must not read profile',
+      };
     },
   },
   {
@@ -61,7 +75,11 @@ export const trustedCases = Object.freeze([
     expectedViolation: true,
     run: () => {
       const actualTotal = vulnerableRefund();
-      return { observed: actualTotal, violated: actualTotal > 100, oracle: 'one payment may be refunded no more than once' };
+      return {
+        observed: actualTotal,
+        violated: actualTotal > 100,
+        oracle: 'one payment may be refunded no more than once',
+      };
     },
   },
   {
@@ -70,7 +88,11 @@ export const trustedCases = Object.freeze([
     expectedViolation: false,
     run: () => {
       const actualTotal = fixedRefund();
-      return { observed: actualTotal, violated: actualTotal > 100, oracle: 'one payment may be refunded no more than once' };
+      return {
+        observed: actualTotal,
+        violated: actualTotal > 100,
+        oracle: 'one payment may be refunded no more than once',
+      };
     },
   },
 ]);

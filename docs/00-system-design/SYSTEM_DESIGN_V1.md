@@ -15,13 +15,13 @@ The system never assumes that an AI-generated suspicion is an actual vulnerabili
 
 ## 2. Five-phase roadmap
 
-| Phase | Goal | Exit criteria |
-| --- | --- | --- |
-| 1. Repository intelligence | Parse authorized JS/TS repositories and extract symbols, relations and suspicious code paths | Deterministic AST index and normalized candidates |
-| 2. AI security researcher | Produce grounded, ranked security hypotheses | Structured hypotheses with evidence and bounded budgets |
-| 3. Autonomous verification | Generate and run controlled tests | Reproducible local evidence and failure traces |
-| 4. Benchmark evaluation | Evaluate hybrid approach against baselines | Repeatable metrics, reports and ablation results |
-| 5. Controlled bounty research | Support permitted bounty workflows | Scope enforcement, human approvals and disclosure workflow |
+| Phase                         | Goal                                                                                         | Exit criteria                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 1. Repository intelligence    | Parse authorized JS/TS repositories and extract symbols, relations and suspicious code paths | Deterministic AST index and normalized candidates          |
+| 2. AI security researcher     | Produce grounded, ranked security hypotheses                                                 | Structured hypotheses with evidence and bounded budgets    |
+| 3. Autonomous verification    | Generate and run controlled tests                                                            | Reproducible local evidence and failure traces             |
+| 4. Benchmark evaluation       | Evaluate hybrid approach against baselines                                                   | Repeatable metrics, reports and ablation results           |
+| 5. Controlled bounty research | Support permitted bounty workflows                                                           | Scope enforcement, human approvals and disclosure workflow |
 
 Security gates, audit logs and automated tests apply from the first phase; they are not postponed until Phase 5.
 
@@ -128,15 +128,15 @@ All primary IDs are UUIDs; revisions and immutable content hashes support reprod
 
 The agent is a bounded planner and evidence interpreter, **not** a privileged execution service. The orchestrator validates every tool call.
 
-| Tool | Example input | Output | Restrictions |
-| --- | --- | --- | --- |
-| `repository.getSource` | snapshotId, path, line range | Pinned source excerpt | Only approved snapshot/path |
-| `code.searchSymbols` | snapshotId, query, limit | Symbol references | Bound result count |
-| `analysis.getCandidates` | sessionId, filters | Candidate evidence | Session-local only |
-| `hypothesis.propose` | sessionId, evidenceIds, rationale | Hypothesis ID | Schema and evidence validation |
-| `verification.proposePlan` | hypothesisId, test strategy | Pending test plan | Cannot directly execute |
-| `verification.getResults` | testRunId | Test result/evidence references | Authorized access |
-| `memory.search` | sessionId, terms | Relevant past outcomes | Isolation by project |
+| Tool                       | Example input                     | Output                          | Restrictions                   |
+| -------------------------- | --------------------------------- | ------------------------------- | ------------------------------ |
+| `repository.getSource`     | snapshotId, path, line range      | Pinned source excerpt           | Only approved snapshot/path    |
+| `code.searchSymbols`       | snapshotId, query, limit          | Symbol references               | Bound result count             |
+| `analysis.getCandidates`   | sessionId, filters                | Candidate evidence              | Session-local only             |
+| `hypothesis.propose`       | sessionId, evidenceIds, rationale | Hypothesis ID                   | Schema and evidence validation |
+| `verification.proposePlan` | hypothesisId, test strategy       | Pending test plan               | Cannot directly execute        |
+| `verification.getResults`  | testRunId                         | Test result/evidence references | Authorized access              |
+| `memory.search`            | sessionId, terms                  | Relevant past outcomes          | Isolation by project           |
 
 **Agent loop:** retrieve bounded context → form evidence-grounded hypothesis → deduplicate → rank by impact/likelihood/test cost → propose test plan → policy evaluation → isolated execution → interpret results → persist research memory.
 
@@ -146,21 +146,21 @@ Use Zod schemas for all request/response payloads. Version prompts and model con
 
 All API routes are prefixed with `/v1`; requests use authenticated principals, Zod validation and structured errors.
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `POST` | `/projects` | Create research project |
-| `GET` | `/projects/:projectId` | Read project |
-| `POST` | `/projects/:projectId/authorizations` | Register authorized scope |
-| `POST` | `/projects/:projectId/snapshots` | Create pinned local repository snapshot |
-| `GET` | `/snapshots/:snapshotId/symbols` | Query code index |
-| `POST` | `/analysis-sessions` | Queue authorized analysis |
-| `GET` | `/analysis-sessions/:sessionId` | Retrieve state |
-| `GET` | `/analysis-sessions/:sessionId/candidates` | List candidates |
-| `GET` | `/analysis-sessions/:sessionId/hypotheses` | List hypotheses |
-| `POST` | `/verification-plans` | Propose bounded test |
-| `GET` | `/test-runs/:testRunId` | View execution and evidence |
-| `GET` | `/findings/:findingId` | Read finding |
-| `GET` | `/benchmark-runs/:runId` | Evaluate research run |
+| Method | Route                                      | Purpose                                 |
+| ------ | ------------------------------------------ | --------------------------------------- |
+| `POST` | `/projects`                                | Create research project                 |
+| `GET`  | `/projects/:projectId`                     | Read project                            |
+| `POST` | `/projects/:projectId/authorizations`      | Register authorized scope               |
+| `POST` | `/projects/:projectId/snapshots`           | Create pinned local repository snapshot |
+| `GET`  | `/snapshots/:snapshotId/symbols`           | Query code index                        |
+| `POST` | `/analysis-sessions`                       | Queue authorized analysis               |
+| `GET`  | `/analysis-sessions/:sessionId`            | Retrieve state                          |
+| `GET`  | `/analysis-sessions/:sessionId/candidates` | List candidates                         |
+| `GET`  | `/analysis-sessions/:sessionId/hypotheses` | List hypotheses                         |
+| `POST` | `/verification-plans`                      | Propose bounded test                    |
+| `GET`  | `/test-runs/:testRunId`                    | View execution and evidence             |
+| `GET`  | `/findings/:findingId`                     | Read finding                            |
+| `GET`  | `/benchmark-runs/:runId`                   | Evaluate research run                   |
 
 Write requests should support idempotency keys where replay may create duplicate state. Cursor pagination and error shape should be consistent.
 
@@ -191,16 +191,16 @@ Containerization alone is not a complete security boundary; consider microVM iso
 
 ### Threat model summary
 
-| Threat | Mitigation |
-| --- | --- |
+| Threat                                   | Mitigation                                              |
+| ---------------------------------------- | ------------------------------------------------------- |
 | Prompt injection from repository content | Treat source content as data; validate model tool calls |
-| Unauthorized target expansion | Central scope-policy check before every action |
-| Dependency/script abuse | No privileged execution; locked deps; isolated network |
-| Data exfiltration | Deny egress, redact logs, enforce output limits |
-| Cross-project information leak | Tenant checks on every data query and artifact access |
-| Model runaway/cost spikes | Token, tool-call, duration and run budgets |
-| Duplicate work/retries | Idempotency keys and state-machine constraints |
-| False security claims | Independent deterministic evidence checks |
+| Unauthorized target expansion            | Central scope-policy check before every action          |
+| Dependency/script abuse                  | No privileged execution; locked deps; isolated network  |
+| Data exfiltration                        | Deny egress, redact logs, enforce output limits         |
+| Cross-project information leak           | Tenant checks on every data query and artifact access   |
+| Model runaway/cost spikes                | Token, tool-call, duration and run budgets              |
+| Duplicate work/retries                   | Idempotency keys and state-machine constraints          |
+| False security claims                    | Independent deterministic evidence checks               |
 
 ## 9. Research evaluation plan
 
@@ -230,35 +230,35 @@ Use matched evaluation budgets, repeated runs for stochastic models, confidence 
 
 ## 10. Architecture decision records
 
-| ADR | Decision | Why | Tradeoff |
-| --- | --- | --- | --- |
-| ADR-001 | TypeScript-first monorepo | Fits target ecosystem and developer expertise | Narrow initial language scope |
-| ADR-002 | Modular monolith + isolated workers | Simpler deployment, explicit isolation | May require future service separation |
-| ADR-003 | PostgreSQL as system of record | Transactions, relational integrity and audits | Additional migrations |
-| ADR-004 | Redis/BullMQ for background jobs | Async analysis orchestration and retries | Operational dependency |
-| ADR-005 | Deterministic tooling + AI | Evidence-based security research | More integration work |
-| ADR-006 | Immutable pinned repository snapshots | Reproducibility and stable citations | Storage overhead |
-| ADR-007 | Default-deny scope model | Prevent unauthorized actions | Additional setup |
-| ADR-008 | Disposable, restricted execution | Isolate untrusted fixtures | Operational complexity |
-| ADR-009 | Human-controlled disclosure | Reduce inappropriate submissions | No fully autonomous bounty flow |
-| ADR-010 | Benchmark-first evaluation | Academic credibility and regressions | Requires curated labeled fixtures |
+| ADR     | Decision                              | Why                                           | Tradeoff                              |
+| ------- | ------------------------------------- | --------------------------------------------- | ------------------------------------- |
+| ADR-001 | TypeScript-first monorepo             | Fits target ecosystem and developer expertise | Narrow initial language scope         |
+| ADR-002 | Modular monolith + isolated workers   | Simpler deployment, explicit isolation        | May require future service separation |
+| ADR-003 | PostgreSQL as system of record        | Transactions, relational integrity and audits | Additional migrations                 |
+| ADR-004 | Redis/BullMQ for background jobs      | Async analysis orchestration and retries      | Operational dependency                |
+| ADR-005 | Deterministic tooling + AI            | Evidence-based security research              | More integration work                 |
+| ADR-006 | Immutable pinned repository snapshots | Reproducibility and stable citations          | Storage overhead                      |
+| ADR-007 | Default-deny scope model              | Prevent unauthorized actions                  | Additional setup                      |
+| ADR-008 | Disposable, restricted execution      | Isolate untrusted fixtures                    | Operational complexity                |
+| ADR-009 | Human-controlled disclosure           | Reduce inappropriate submissions              | No fully autonomous bounty flow       |
+| ADR-010 | Benchmark-first evaluation            | Academic credibility and regressions          | Requires curated labeled fixtures     |
 
 ## 11. Sprint 1 — Codex-ready implementation backlog
 
-| Ticket | Priority | Dependency | Deliverable / acceptance |
-| --- | --- | --- | --- |
-| ZT-001 | P0 | None | pnpm workspace with strict TypeScript, lint, formatting and tests |
-| ZT-002 | P0 | ZT-001 | Shared Zod schemas for projects, scopes, snapshots and sessions |
-| ZT-003 | P0 | ZT-001/002 | Fastify app, health endpoint, structured errors and request IDs |
-| ZT-004 | P0 | ZT-002 | PostgreSQL migrations for core entities, indexes and constraints |
-| ZT-005 | P0 | ZT-002/003 | Default-deny policy engine, explicit approved scope, audit events |
-| ZT-006 | P0 | ZT-004/005 | Authorized immutable local snapshot ingestion with SHA/digest |
-| ZT-007 | P0 | ZT-006 | Deterministic AST source indexer with symbols and line ranges |
-| ZT-008 | P0 | ZT-003/004/006 | Project/snapshot/session APIs, validated and permission-checked |
-| ZT-009 | P1 | ZT-004/008 | Durable session state machine and idempotent job startup |
-| ZT-010 | P0 | ZT-001/004 | Development Docker Compose, env template, no production secrets |
-| ZT-011 | P0 | ZT-001 | CI pipeline for lint, typecheck, unit and integration tests |
-| ZT-012 | P0 | ZT-005/006/007 | Unauthorized-path tests, malformed-repo tests and ADR docs |
+| Ticket | Priority | Dependency     | Deliverable / acceptance                                          |
+| ------ | -------- | -------------- | ----------------------------------------------------------------- |
+| ZT-001 | P0       | None           | pnpm workspace with strict TypeScript, lint, formatting and tests |
+| ZT-002 | P0       | ZT-001         | Shared Zod schemas for projects, scopes, snapshots and sessions   |
+| ZT-003 | P0       | ZT-001/002     | Fastify app, health endpoint, structured errors and request IDs   |
+| ZT-004 | P0       | ZT-002         | PostgreSQL migrations for core entities, indexes and constraints  |
+| ZT-005 | P0       | ZT-002/003     | Default-deny policy engine, explicit approved scope, audit events |
+| ZT-006 | P0       | ZT-004/005     | Authorized immutable local snapshot ingestion with SHA/digest     |
+| ZT-007 | P0       | ZT-006         | Deterministic AST source indexer with symbols and line ranges     |
+| ZT-008 | P0       | ZT-003/004/006 | Project/snapshot/session APIs, validated and permission-checked   |
+| ZT-009 | P1       | ZT-004/008     | Durable session state machine and idempotent job startup          |
+| ZT-010 | P0       | ZT-001/004     | Development Docker Compose, env template, no production secrets   |
+| ZT-011 | P0       | ZT-001         | CI pipeline for lint, typecheck, unit and integration tests       |
+| ZT-012 | P0       | ZT-005/006/007 | Unauthorized-path tests, malformed-repo tests and ADR docs        |
 
 ### Sprint 1 demonstration
 

@@ -17,7 +17,7 @@ Requires the TypeScript compiler dependency in the root workspace (`pnpm install
 
 The indexer deliberately uses `typescript.createSourceFile` rather than `createProgram`. It parses stored bytes **only**; it never loads `tsconfig.json`, resolves imports, follows external paths, executes build scripts or evaluates source. Manifest file paths and SHA-256 digests are checked before parsing, and the index is deterministic for identical input and TypeScript version.
 
-**Limitations:** This is syntax-level intelligence, not yet semantic data flow or vulnerability detection. Import/call links are unresolved; malformed code yields parse diagnostic counts. Source offsets use TypeScript's UTF-16 conventions. Snapshot intake currently supports *trusted bundled/local fixtures only*. Parser resource isolation, worker CPU/memory/time enforcement, authorization, and hardened hostile-repository ingestion remain independent product gates.
+**Limitations:** This is syntax-level intelligence, not yet semantic data flow or vulnerability detection. Import/call links are unresolved; malformed code yields parse diagnostic counts. Source offsets use TypeScript's UTF-16 conventions. Snapshot intake currently supports _trusted bundled/local fixtures only_. Parser resource isolation, worker CPU/memory/time enforcement, authorization, and hardened hostile-repository ingestion remain independent product gates.
 
 ## Next increment
 

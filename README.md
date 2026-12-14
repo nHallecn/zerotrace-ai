@@ -52,33 +52,33 @@ Evidence-backed finding and developer report
 
 ## Product development roadmap
 
-| Phase | Product increment |
-| --- | --- |
-| **Foundation A** | Working CLI, local fixture snapshotting, safe AST indexer, artifacts, and tests |
-| **Foundation B** | API, persistence, authorization, orchestration, and secure execution infrastructure |
-| **Phase 1 — Repository Intelligence** | Reliable source understanding and normalized security leads |
-| **Phase 2 — AI Security Researcher** | AI-assisted discovery, triage, prioritization and investigation memory |
-| **Phase 3 — Autonomous Verification** | Typed test generation, controlled sandbox runs, and evidence-backed verdicts |
-| **Phase 4 — Quality & Performance Evaluation** | Repeatable benchmarks, regression testing, accuracy and cost reports |
-| **Phase 5 — Controlled Bounty Research** | Authorized program integration and human-reviewed disclosure workflows |
+| Phase                                          | Product increment                                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Foundation A**                               | Working CLI, local fixture snapshotting, safe AST indexer, artifacts, and tests     |
+| **Foundation B**                               | API, persistence, authorization, orchestration, and secure execution infrastructure |
+| **Phase 1 — Repository Intelligence**          | Reliable source understanding and normalized security leads                         |
+| **Phase 2 — AI Security Researcher**           | AI-assisted discovery, triage, prioritization and investigation memory              |
+| **Phase 3 — Autonomous Verification**          | Typed test generation, controlled sandbox runs, and evidence-backed verdicts        |
+| **Phase 4 — Quality & Performance Evaluation** | Repeatable benchmarks, regression testing, accuracy and cost reports                |
+| **Phase 5 — Controlled Bounty Research**       | Authorized program integration and human-reviewed disclosure workflows              |
 
 The final-year deliverable will be a functional, tested MVP. The complete architecture remains the longer-term product vision; later integrations are not graduation requirements.
 
 ## Proposed technology stack
 
-| Component | Planned technologies |
-| --- | --- |
-| Web dashboard | Next.js, React, TypeScript |
-| API | Node.js, Fastify, Zod |
-| Code intelligence | TypeScript Compiler API, tree-sitter |
-| Static analysis | Semgrep and/or CodeQL adapters |
-| AI reasoning | Provider-agnostic model adapter, structured tool calls |
-| Verification | Typed test plans, Vitest, fast-check, isolated workers |
-| Database | PostgreSQL |
-| Job orchestration | Redis, BullMQ (when service phase requires it) |
-| Artifacts | Content-addressed, access-controlled object storage |
-| Observability | OpenTelemetry |
-| Infrastructure | Restricted Docker for controlled local fixtures; stronger isolation for untrusted targets |
+| Component         | Planned technologies                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Web dashboard     | Next.js, React, TypeScript                                                                |
+| API               | Node.js, Fastify, Zod                                                                     |
+| Code intelligence | TypeScript Compiler API, tree-sitter                                                      |
+| Static analysis   | Semgrep and/or CodeQL adapters                                                            |
+| AI reasoning      | Provider-agnostic model adapter, structured tool calls                                    |
+| Verification      | Typed test plans, Vitest, fast-check, isolated workers                                    |
+| Database          | PostgreSQL                                                                                |
+| Job orchestration | Redis, BullMQ (when service phase requires it)                                            |
+| Artifacts         | Content-addressed, access-controlled object storage                                       |
+| Observability     | OpenTelemetry                                                                             |
+| Infrastructure    | Restricted Docker for controlled local fixtures; stronger isolation for untrusted targets |
 
 ## Proposed repository organization
 

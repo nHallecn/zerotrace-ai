@@ -17,47 +17,61 @@ async function withSource(code, run) {
     const manifest = await snapshotLocalFixture({ sourceDir, storeDir });
     const index = await indexSnapshot({ manifest, storeDir });
     return await run(index);
-  } finally { await rm(root, { recursive: true, force: true }); }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 }
 
 test('produces reproducible leads with evidence and CWE identifiers', async () => {
-  await withSource("export function decode(payload: string) { return eval(payload); }\n", index => {
-    const first = generateResearchLeads(index);
-    const second = generateResearchLeads(index);
-    assert.deepEqual(first, second);
-    assert.equal(first.leads.length, 1);
-    assert.equal(first.leads[0].ruleId, 'ZT-JS-001');
-    assert.deepEqual(first.leads[0].cwe, ['CWE-95']);
-    assert.equal(first.leads[0].status, 'suspected');
-    assert.equal(first.leads[0].verification, 'not-run');
-    assert.equal(first.leads[0].evidence[0].sourceSpan.startLine, 1);
-    assert.equal(first.leads[0].evidence[0].observedCall, 'eval');
-  });
+  await withSource(
+    'export function decode(payload: string) { return eval(payload); }\n',
+    (index) => {
+      const first = generateResearchLeads(index);
+      const second = generateResearchLeads(index);
+      assert.deepEqual(first, second);
+      assert.equal(first.leads.length, 1);
+      assert.equal(first.leads[0].ruleId, 'ZT-JS-001');
+      assert.deepEqual(first.leads[0].cwe, ['CWE-95']);
+      assert.equal(first.leads[0].status, 'suspected');
+      assert.equal(first.leads[0].verification, 'not-run');
+      assert.equal(first.leads[0].evidence[0].sourceSpan.startLine, 1);
+      assert.equal(first.leads[0].evidence[0].observedCall, 'eval');
+    },
+  );
 });
 
 test('detects shell execution calls but does not claim confirmed impact', async () => {
-  await withSource("import * as cp from 'node:child_process';\ncp.execSync('echo test');\n", index => {
-    const report = generateResearchLeads(index);
-    assert.equal(report.leads.length, 1);
-    assert.equal(report.leads[0].ruleId, 'ZT-JS-002');
-    assert.equal(report.leads[0].verification, 'not-run');
-  });
+  await withSource(
+    "import * as cp from 'node:child_process';\ncp.execSync('echo test');\n",
+    (index) => {
+      const report = generateResearchLeads(index);
+      assert.equal(report.leads.length, 1);
+      assert.equal(report.leads[0].ruleId, 'ZT-JS-002');
+      assert.equal(report.leads[0].verification, 'not-run');
+    },
+  );
 });
 
 test('negative control does not emit leads', async () => {
-  await withSource("export const sum = (x: number, y: number) => x + y;\n", index => {
-    assert.equal(generateResearchLeads(index).leads.length, 0);
-  });
+  await withSource(
+    'export const sum = (x: number, y: number) => x + y;\n',
+    (index) => {
+      assert.equal(generateResearchLeads(index).leads.length, 0);
+    },
+  );
 });
 
 test('rejects a forged index digest', async () => {
-  await withSource("eval('1');", index => {
-    assert.throws(() => generateResearchLeads({...index, indexDigest: '0'.repeat(64)}), /digest mismatch/);
+  await withSource("eval('1');", (index) => {
+    assert.throws(
+      () => generateResearchLeads({ ...index, indexDigest: '0'.repeat(64) }),
+      /digest mismatch/,
+    );
   });
 });
 
 test('an alias is not silently treated as proven safe or exploitable', async () => {
-  await withSource("const execute = eval; execute('1');", index => {
+  await withSource("const execute = eval; execute('1');", (index) => {
     assert.equal(generateResearchLeads(index).leads.length, 0);
   });
 });
